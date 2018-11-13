@@ -8,6 +8,7 @@ The easiest way to do this on OS X is via Homebrew.
 brew doctor
 brew update
 brew install postgresql
+brew install flyway
 brew services start postgres
 ```
 
