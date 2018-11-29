@@ -14,12 +14,13 @@ brew services start postgres
 
 ## Create Database
 
-Here we use `flyway` to apply database migrations to populate the database schema.
+Here we use `flyway` to apply database migrations to populate the database schema and some initial data.
 
 ```
 export DB_NAME=cuebot_local
 createdb $DB_NAME
 flyway -url=jdbc:postgresql://localhost/$DB_NAME -user=$USER -n -locations=filesystem:cue3bot/src/main/resources/conf/ddl/postgres/migrations migrate
+psql -f cue3bot/src/test/resources/conf/ddl/postgres/demo_data.sql $DB_NAME
 ```
 
 ## Build Cuebot Docker
