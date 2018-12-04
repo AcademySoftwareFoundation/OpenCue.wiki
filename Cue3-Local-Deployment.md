@@ -51,3 +51,13 @@ pip install -r requirements.txt
 cd cue3bot/src/main/proto/ && python -m grpc_tools.protoc -I=. --python_out=../../../../spi_cue/Cue3/compiled_proto --grpc_python_out=../../../../spi_cue/Cue3/compiled_proto *.proto && cd -
 CUE_SLICE_DIR=cue3bot/src/main/slice/ PYTHONPATH=./spi_cue/:$PYTHONPATH python ./Cue3Gui/lib/
 ```
+
+* For PySide2 Install, replaces above once PR is approved.
+```
+virtualenv venv
+source venv/bin/activate
+pip install -r requirements.txt
+cd cue3bot/src/main/proto/ && python -m grpc_tools.protoc -I=. --
+python_out=../../../../spi_cue/Cue3/compiled_proto --grpc_python_out=../../../../spi_cue/Cue3/compiled_proto *.proto && cd -
+PYTHONPATH=./spi_cue/:$PYTHONPATH python ./Cue3Gui/lib/
+```
