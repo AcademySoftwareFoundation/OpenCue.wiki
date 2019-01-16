@@ -40,17 +40,17 @@ docker run -td --name cuebot -p 8080:8080 -p 8443-8444:8443-8444 cuebot --dataso
 
 ## Run CueCommander
 
-* To install the required Python packages, create an isolated Python
+1. To install the required Python packages, create an isolated Python
     environment:
 ```
 virtualenv venv
 ```
-* Evaluate the commands in the `activate` file in your current shell:
+1. Evaluate the commands in the `activate` file in your current shell:
     Tip: To review the contents of the `activate` file, run `cat activate`.
 ```
 source venv/bin/activate
 ```
-* Next, you must install several required Python packages listed in the
+1. Next, you must install several required Python packages listed in the
     `requirements.txt` file. Install the required packages using the
     [pip](https://pypi.org/project/pip/) Python package manager:
 
@@ -59,16 +59,16 @@ source venv/bin/activate
 ```
 pip install -r requirements.txt
 ```
-* Compile the the OpenCue gRPC protobuf files into Python files, so the pycue API can communicate with cuebot.
+1. Compile the the OpenCue gRPC protobuf files into Python files, so the pycue API can communicate with cuebot.
 ```
 cd proto/ && python -m grpc_tools.protoc -I=. --
 python_out=../pycue/opencue/compiled_proto --grpc_python_out=../pycue/opencue/compiled_proto *.proto && cd -
 ```
-* Update the `PYTHONPATH` environment variable:
+1. Update the `PYTHONPATH` environment variable:
 ```
 export PYTHONPATH=./pycue/:$PYTHONPATH
 ```
-* Start the UI:
+1. Start the UI:
 ```
 python ./cuegui/cuegui/
 ```
