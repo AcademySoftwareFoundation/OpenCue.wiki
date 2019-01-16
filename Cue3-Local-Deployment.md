@@ -41,23 +41,10 @@ docker run -td --name cuebot -p 8080:8080 -p 8443-8444:8443-8444 cuebot --dataso
 ## Run CueCommander
 
 ```
-brew install cartr/qt4/qt@4
-brew install cartr/qt4/pyqt@4
-virtualenv venv
-cp -r $(brew --prefix)/lib/python2.7/site-packages/sip.so venv/lib/python2.7/site-packages/
-cp -r $(brew --prefix)/lib/python2.7/site-packages/PyQt4 venv/lib/python2.7/site-packages/
-source venv/bin/activate
-pip install -r requirements.txt
-cd cue3bot/src/main/proto/ && python -m grpc_tools.protoc -I=. --python_out=../../../../spi_cue/Cue3/compiled_proto --grpc_python_out=../../../../spi_cue/Cue3/compiled_proto *.proto && cd -
-CUE_SLICE_DIR=cue3bot/src/main/slice/ PYTHONPATH=./spi_cue/:$PYTHONPATH python ./Cue3Gui/lib/
-```
-
-* For PySide2 Install, replaces above once PR is approved.
-```
 virtualenv venv
 source venv/bin/activate
 pip install -r requirements.txt
-cd cue3bot/src/main/proto/ && python -m grpc_tools.protoc -I=. --
-python_out=../../../../spi_cue/Cue3/compiled_proto --grpc_python_out=../../../../spi_cue/Cue3/compiled_proto *.proto && cd -
-PYTHONPATH=./spi_cue/:$PYTHONPATH python ./Cue3Gui/lib/
+cd proto/ && python -m grpc_tools.protoc -I=. --
+python_out=../pycue/opencue/compiled_proto --grpc_python_out=../pycue/opencue/compiled_proto *.proto && cd -
+PYTHONPATH=./pycue/:$PYTHONPATH python ./cuegui/lib/
 ```
