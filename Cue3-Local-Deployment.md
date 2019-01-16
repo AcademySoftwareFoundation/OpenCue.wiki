@@ -46,5 +46,5 @@ source venv/bin/activate
 pip install -r requirements.txt
 cd proto/ && python -m grpc_tools.protoc -I=. --
 python_out=../pycue/opencue/compiled_proto --grpc_python_out=../pycue/opencue/compiled_proto *.proto && cd -
-PYTHONPATH=./pycue/:$PYTHONPATH python ./cuegui/lib/
+PYTHONPATH=./pycue/:$PYTHONPATH python ./cuegui/cuegui/
 ```
