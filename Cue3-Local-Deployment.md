@@ -66,7 +66,7 @@ python_out=../pycue/opencue/compiled_proto --grpc_python_out=../pycue/opencue/co
 ```
 5. Update the `PYTHONPATH` environment variable:
 ```
-export PYTHONPATH=./pycue/:$PYTHONPATH
+export PYTHONPATH=./pycue/:./cuegui/:$PYTHONPATH
 ```
 6. Start the UI:
 ```
