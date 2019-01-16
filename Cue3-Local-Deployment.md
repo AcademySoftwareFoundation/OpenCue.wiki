@@ -59,7 +59,7 @@ source venv/bin/activate
 ```
 pip install -r requirements.txt
 ```
-4. Compile the the OpenCue gRPC protobuf files into Python files, so the pycue API can communicate with cuebot.
+4. Compile the OpenCue gRPC protobuf files into Python files, so the pycue API can communicate with cuebot.
 ```
 cd proto/ && python -m grpc_tools.protoc -I=. --
 python_out=../pycue/opencue/compiled_proto --grpc_python_out=../pycue/opencue/compiled_proto *.proto && cd -
