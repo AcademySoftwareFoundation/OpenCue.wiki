@@ -7,7 +7,7 @@ The processing units that make up a render machine.
 ## Cue
 
 A nickname for the entire queuing system, which also prefixes the names of
-OpenCue rendering tools, such as *CueCommander* and *Cuebot*.
+OpenCue rendering tools, such as *CueGUI* and *Cuebot*.
 
 ## Cuebot
 
