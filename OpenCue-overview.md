@@ -73,7 +73,7 @@ OpenCue:
     and distributing configurations.
 
 To learn common terminology used in OpenCue, see the
-[Glossary](/imageworks/OpenCue/wiki/Glossary).
+[Glossary](Glossary).
 
 --------------------------------------------------------------------------------
 
