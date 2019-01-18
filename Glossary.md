@@ -1,5 +1,3 @@
-# Glossary
-
 This page defines common terminology for OpenCue.
 
 ## Cores
