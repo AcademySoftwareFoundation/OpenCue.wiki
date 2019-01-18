@@ -1,5 +1,7 @@
 ![OpenCue logo](https://github.com/imageworks/OpenCue/blob/master/images/opencue_logo_small.png)
 
+## What is OpenCue?
+
 OpenCue is an open source render management system. You can use OpenCue in
 visual effects and animation production to break down complex jobs into
 individual tasks. You can submit jobs to a configurable dispatch queue that
