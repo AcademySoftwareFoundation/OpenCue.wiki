@@ -1,1 +1,0 @@
-This page describes the main functions of CueGUI, the OpenCue graphical user interface for artists.
