@@ -44,7 +44,7 @@ To install CueGUI:
 
 1.  Evaluate the commands in the `activate` file in your current shell:
 
-    Tip: To review the contents of the `activate` file, run `cat activate`.
+    TIP: To review the contents of the `activate` file, run `cat activate`.
 
     ```shell
     source venv/bin/activate

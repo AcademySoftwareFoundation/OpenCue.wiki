@@ -1,9 +1,10 @@
 The OpenCue job submission GUI.
 
-This is a Python-based QT app through which you can submit jobs to an OpenCue
-deployment. It can run as a standalone application, or as a plug-in for
-applications that support PySide2 integration, such as Autodesk's Maya or
-Foundry's Nuke.
+This is a [Python-based QT](https://www.qt.io/qt-for-python) app through which
+you can submit jobs to an OpenCue deployment. It can run as a standalone
+application, or as a plug-in for applications that support
+[PySide2](https://pypi.org/project/PySide2/) integration, such as Autodesk's
+Maya or Foundry's Nuke.
 
 ## Before you begin
 
@@ -40,7 +41,7 @@ inside.
 
 1.  Evaluate the commands in the `activate` file in your current shell:
 
-    Tip: To review the contents of the `activate` file, run `cat activate`.
+    TIP: To review the contents of the `activate` file, run `cat activate`.
 
     ```shell
     source venv/bin/activate

@@ -19,14 +19,6 @@ the individual rendering tasks.
 This guide describes how to install CueAdmin, a command-line tool for
 interacting with your OpenCue deployment.
 
-## [Distributing configurations](Distributing-configurations)
-
-TODO: Update description
-
-## [Deployment checklist](Deployment-checklist)
-
-Provides a checklist you can work through before you complete deploying OpenCue.
-
 --------------------------------------------------------------------------------
 
 Copyright &copy; 2019 The OpenCue Project Authors | Documentation Distributed

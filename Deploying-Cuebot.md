@@ -25,7 +25,7 @@ steps in [Setting up the database](Setting-up-the-database).
 
 ## Installing and running Cuebot
 
-### Option 1: Download and run the prebuilt Docker image from DockerHub
+### Option 1: Download and run the pre-built Docker image from DockerHub
 
 To download and run the Cuebot Docker image:
 

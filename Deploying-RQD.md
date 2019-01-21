@@ -7,37 +7,48 @@ RQD's responsibilities include:
 -   Receiving instructions about what work to do.
 -   Monitoring the worker processes it launches and reporting on results.
 
-RQD uses gRPC to communicate with Cuebot. It also runs its own gRPC server,
-which is called by the Cuebot client to send instructions to RQD.
+RQD uses [gRPC](https://grpc.io/) to communicate with Cuebot. It also runs its
+own gRPC server, which is called by the Cuebot client to send instructions to
+RQD.
 
 ## Before you begin
 
 Before you start to work through this guide, complete the steps in
 [Deploying Cuebot](Deploying-Cuebot).
 
-```shell
-# Docker for Mac only, assumes cuebot is listening on localhost
-export CUEBOT_HOSTNAME="host.docker.internal"
-```
+If you're deploying Cuebot on macOS:
 
-If running Docker for macOS, you might need to
-[increase Docker's RAM limit](https://docs.docker.com/docker-for-mac/#advanced).
+1.  Run the following command to configure the hostname for Cuebot:
 
-### Option 1: Download and run the prebuilt Docker image from DockerHub
+    ```shell
+    # Docker for macOS only, assumes Cuebot is listening on localhost
+    export CUEBOT_HOSTNAME="host.docker.internal"
+    ```
+
+1.  You might also need to
+    [increase Docker's RAM limit](https://docs.docker.com/docker-for-mac/#advanced).
+
+### Option 1: Downloading and running RQD from DockerHub
+
+To download and run the pre-built Docker image from DockerHub:
 
 ```shell
 docker pull opencue/rqd
 docker run -td --name rqd01 --env CUEBOT_HOSTNAME=${CUEBOT_HOSTNAME} opencue/rqd
 ```
 
-### Option 2: Build and run the RQD Docker image from source
+### Option 2: Building and running RQD from source
+
+To build and run the RQD Docker image from source:
 
 ```shell
 docker build -t opencue/rqd -f rqd/Dockerfile .
 docker run -td --name rqd01 --env CUEBOT_HOSTNAME=${CUEBOT_HOSTNAME} opencue/rqd
 ```
 
-### Option 3: Manually install from the published release
+### Option 3: Installing from the published release
+
+To manually install from the published release:
 
 Download the RQD tarball from
 [the OpenCue GitHub releases page](https://github.com/imageworks/OpenCue/releases).
@@ -59,7 +70,7 @@ cd ..
 rm -rf "$RQD_DIR"
 ```
 
-An `rqd` executable should now be available in your PATH.
+An `rqd` executable should now be available in your `PATH`.
 
 This inherits the `CUEBOT_HOSTNAME` environment variable you set earlier in this
 guide.
@@ -68,15 +79,14 @@ guide.
 rqd
 ```
 
-### Option 4: Install and run from source
+### Option 4: Installing and running from source
 
-Make sure you've
-[checked out the source code](Checking-out-the-source-code)
-and your current directory is the root of the checked out source.
+Make sure you've [checked out the source code](Checking-out-the-source-code) and
+your current directory is the root of the checked out source.
 
-You need the `pip` and `virtualenv` tools. Use of a virtual environment is not
-strictly necessary but is recommended to avoid conflicts with other installed
-Python libraries.
+NOTE: You need the `pip` and `virtualenv` tools. Use of a virtual environment
+isn't strictly necessary but is recommended to avoid conflicts with other
+installed Python libraries.
 
 ```shell
 virtualenv venv
@@ -88,7 +98,7 @@ cd ../rqd
 python setup.py install
 ```
 
-An `rqd` executable should now be available in your PATH.
+An `rqd` executable should now be available in your `PATH`.
 
 This inherits the `CUEBOT_HOSTNAME` environment variable you set earlier in this
 guide.

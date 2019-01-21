@@ -29,3 +29,8 @@ To download an archive ZIP file of the OpenCue Git repository:
 ## What's next?
 
 *   [Installing PyCue and PyOutline](Installing-PyCue-and-PyOutline)
+
+--------------------------------------------------------------------------------
+
+Copyright &copy; 2019 The OpenCue Project Authors | Documentation Distributed
+under CC BY 4.0

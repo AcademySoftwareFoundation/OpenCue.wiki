@@ -28,6 +28,6 @@
 <details open>
   <summary>Reference</summary>
 
--   [CueGUI reference](/third_party/opencue/g3doc/CueGUI-reference)
+-   [CueGUI reference](CueGUI-reference)
 
 </details>
