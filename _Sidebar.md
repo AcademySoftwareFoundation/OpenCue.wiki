@@ -20,8 +20,6 @@
 -   [Deploying Cuebot](Deploying-Cuebot)
 -   [Deploying RQD](Deploying-RQD)
 -   [Installing CueAdmin](Installing-CueAdmin)
--   [Distributing configurations](Distributing-configurations)
--   [Deployment checklist](Deployment-checklist)
 
 </details>
 
