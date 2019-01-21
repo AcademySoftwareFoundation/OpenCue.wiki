@@ -11,8 +11,13 @@ This guide shows you how to build a Docker image to run Cuebot.
 
 ## [Deploying RQD](Deploying-RQD)
 
-This guide describes how to deploy the RQD daemon to render hosts, which
-perform the individual rendering tasks.
+This guide describes how to deploy the RQD daemon to render hosts, which perform
+the individual rendering tasks.
+
+## [Installing CueAdmin](Installing-CueAdmin)
+
+This guide describes how to install CueAdmin, a command-line tool for
+interacting with your OpenCue deployment.
 
 ## [Distributing configurations](Distributing-configurations)
 

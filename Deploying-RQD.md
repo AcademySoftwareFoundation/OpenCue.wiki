@@ -1,4 +1,14 @@
-TODO: Add intro
+RQD is a software client that runs on all hosts doing work for an OpenCue
+deployment.
+
+RQD's responsibilities include:
+
+-   Registering the host with Cuebot.
+-   Receiving instructions about what work to do.
+-   Monitoring the worker processes it launches and reporting on results.
+
+RQD uses gRPC to communicate with Cuebot. It also runs its own gRPC server,
+which is called by the Cuebot client to send instructions to RQD.
 
 ## Before you begin
 
@@ -10,7 +20,7 @@ Before you start to work through this guide, complete the steps in
 export CUEBOT_HOSTNAME="host.docker.internal"
 ```
 
-If running Docker for Mac you may need to
+If running Docker for macOS, you might need to
 [increase Docker's RAM limit](https://docs.docker.com/docker-for-mac/#advanced).
 
 ### Option 1: Download and run the prebuilt Docker image from DockerHub
@@ -32,7 +42,7 @@ docker run -td --name rqd01 --env CUEBOT_HOSTNAME=${CUEBOT_HOSTNAME} opencue/rqd
 Download the RQD tarball from
 [the OpenCue GitHub releases page](https://github.com/imageworks/OpenCue/releases).
 
-You will need `pip` and `virtualenv`. Use of a virtual environment is not
+You need the `pip` and `virtualenv` tools. Use of a virtual environment is not
 strictly necessary but is recommended to avoid conflicts with other installed
 Python libraries.
 
@@ -51,7 +61,8 @@ rm -rf "$RQD_DIR"
 
 An `rqd` executable should now be available in your PATH.
 
-This inherits the `CUEBOT_HOSTNAME` env var you set earlier.
+This inherits the `CUEBOT_HOSTNAME` environment variable you set earlier in this
+guide.
 
 ```shell
 rqd
@@ -63,7 +74,7 @@ Make sure you've
 [checked out the source code](Checking-out-the-source-code)
 and your current directory is the root of the checked out source.
 
-You will need `pip` and `virtualenv`. Use of a virtual environment is not
+You need the `pip` and `virtualenv` tools. Use of a virtual environment is not
 strictly necessary but is recommended to avoid conflicts with other installed
 Python libraries.
 
@@ -79,15 +90,14 @@ python setup.py install
 
 An `rqd` executable should now be available in your PATH.
 
-This inherits the `CUEBOT_HOSTNAME` env var you set earlier.
+This inherits the `CUEBOT_HOSTNAME` environment variable you set earlier in this
+guide.
 
 ```shell
 rqd
 ```
 
 ## What's next?
-
-TODO: Review the next step
 
 *   [Installing PyCue and PyOutline](Installing-Pycue-and-PyOutline)
 

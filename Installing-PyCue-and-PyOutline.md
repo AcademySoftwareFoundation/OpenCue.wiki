@@ -92,7 +92,7 @@ Run the following commands to set the `CUEBOT_HOSTS` env variable and verify
 the installation:
 
 ```shell
-CUEBOT_HOSTS="localhost" SHOW="testing" SHOT="arbitrary-for-now" python
+CUEBOT_HOSTS="localhost" python
 import opencue
 import outline
 opencue.api.getShows()

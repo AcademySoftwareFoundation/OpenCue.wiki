@@ -77,13 +77,13 @@ that gets created:
 ```shell
 python setup.py install
 cd ..
-CUEBOT_HOSTS="localhost" SHOW="testing" SHOT="arbitrary-for-now" cuesubmit
+CUEBOT_HOSTS="localhost" cuesubmit
 ```
 
 OR you can run the software directly, without installing:
 
 ```shell
-CUEBOT_HOSTS="localhost" SHOW="testing" SHOT="arbitrary-for-now" PYTHONPATH=$PYTHONPATH:. python ./cuesubmit
+CUEBOT_HOSTS="localhost" PYTHONPATH=$PYTHONPATH:. python ./cuesubmit
 ```
 
 ## Installing CueSubmit plug-ins
@@ -100,7 +100,7 @@ To install the Maya plug-in:
 
 1.  Add the following content:
 
-    ```
+    ```shell
     # Point Maya to the CueSubmit install.
     PYTHONPATH=$PYTHONPATH;<cuesubmit install path>/plugins/maya
     XBMLANGPATH=$XBMLANGPATH;<cuesubmit install path>/plugins/maya
@@ -108,10 +108,6 @@ To install the Maya plug-in:
     CUE_PYTHONPATH=<path to virtualenv>/lib/python2.7/site-packages
     # The hostname of your Cuebot instance.
     CUEBOT_HOSTS=localhost
-    # Default Show/Shot settings for CueSubmit. Required but the values are
-    # unimportant for this guide.
-    SHOW=testing
-    SHOT=placeholder
     ```
 
 1.  Restart Maya.
@@ -128,17 +124,13 @@ To install the Nuke plug-in:
 
 1.  Add the following content:
 
-    ```
+    ```python
     import os
     import nuke
     # Path to Python binary used to execute the CueSubmit app. If you set up
     # virtualenv, use this path. If you're using a systemwide Python install,
     # you can probably set this to be just "python".
     os.environ['CUE_PYTHON_BIN'] = '<path to virtualenv>/bin/python'
-    # Default Show/Shot settings for CueSubmit. Required but the values are
-    # unimportant for this guide.
-    os.environ['SHOW'] = 'testing'
-    os.environ['SHOT'] = 'placeholder'
     # Hostname of your Cuebot instance.
     os.environ['CUEBOT_HOSTS'] = 'localhost'
     nuke.pluginAddPath('<path to cuesubmit install>/plugins/nuke')
