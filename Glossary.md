@@ -9,6 +9,12 @@ The processing units that make up a render machine.
 A nickname for the entire queuing system, which also prefixes the names of
 OpenCue rendering tools, such as *CueGUI* and *Cuebot*.
 
+## CueAdmin
+
+CueAdmin is the OpenCue command-line client. You run this client to administer
+an OpenCue deployment. It's written in Python and provides a thin layer over the
+OpenCue Python API, *PyCue*.
+
 ## Cuebot
 
 Cuebot is a utility that runs in the background on a workstation or server
@@ -51,6 +57,19 @@ A powerful tool for submitting *jobs* to the *queue*. You can can define an
 outline script to batch multiple job submissions into a single job, setting up
 dependencies and / or running in parallel. Outline scripts can submit almost any
 type of job to the cue, including Maya, Katana, or even shell commands.
+
+## PyCue
+
+PyCue is the OpenCue Python API. OpenCue client-side Python tools, such as
+*CueGUI* and *CueAdmin*, all use PyCue for communicating with your OpenCue
+deployment.
+
+## PyOutline
+
+PyOutline is a Python library. It provides a Python interface to the job
+specification XML, allowing you to construct complex jobs with Python code
+instead of working directly with XML. *CueSubmit* uses PyOutline to construct
+its job submissions.
 
 ## Queue
 

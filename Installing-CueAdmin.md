@@ -1,4 +1,4 @@
-CueAdmin is the OpenCue commandline client.
+CueAdmin is the OpenCue command-line client.
 
 You run this client to administer an OpenCue deployment. It's written in Python
 and provides a thin layer over the OpenCue Python API.
