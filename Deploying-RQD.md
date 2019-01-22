@@ -109,7 +109,7 @@ rqd
 
 ## What's next?
 
-*   [Installing PyCue and PyOutline](Installing-Pycue-and-PyOutline)
+*   [Installing CueAdmin](Installing-CueAdmin)
 
 --------------------------------------------------------------------------------
 

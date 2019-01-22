@@ -95,7 +95,6 @@ CUEBOT_HOSTS=localhost python ./cuegui
 ## What's next?
 
 *   [Installing CueSubmit](Installing-CueSubmit)
-*   If you're an OpenCue admin, see [All admin guides](All-admin-guides).
 
 --------------------------------------------------------------------------------
 

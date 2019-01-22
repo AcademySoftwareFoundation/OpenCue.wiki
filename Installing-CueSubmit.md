@@ -144,6 +144,7 @@ Nuke should now contain a new menu item "Render > Render on OpenCue".
 ## What's next?
 
 *   [CueGUI reference](CueGUI-reference)
+*   If you're an OpenCue admin, see [All admin guides](All-admin-guides).
 
 --------------------------------------------------------------------------------
 

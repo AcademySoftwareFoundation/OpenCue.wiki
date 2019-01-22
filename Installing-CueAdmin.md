@@ -104,7 +104,7 @@ The above example command lists all shows from a Cuebot instance running on
 
 ## What's next?
 
-*   [CueGUI reference](CueGUI-reference)
+*   [All user guides](All-user-guides)
 
 --------------------------------------------------------------------------------
 
