@@ -1,6 +1,6 @@
 This guide shows you how to install CueGUI.
 
-Users use CueGUI to launch, monitor, and manage OpenCue jobs.
+Users use CueGUI to monitor and manage OpenCue jobs.
 
 Admins use CueGUI to:
 
