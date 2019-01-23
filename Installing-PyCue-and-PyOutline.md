@@ -22,14 +22,15 @@ use of PyCue must run within the same environment.
 
 ## Installing PyCue and PyOutline
 
-To install PyCue and PyOutline, you can either download a published release or install the
-library directly from source.
+To install PyCue and PyOutline, you can either download a published release or
+install the library directly from source.
 
 ### Option 1: Installing a published release
 
 To install a published release, visit the
 [OpenCue releases page](https://github.com/imageworks/OpenCue/releases) and
-download the `pycue` tarball from the list of assets for the latest release.
+download the `pycue` and `pyoutline` tarballs from the list of assets for the
+latest release.
 
 Install PyCue:
 
@@ -88,8 +89,8 @@ python setup.py install
 If you installed PyCue into a virtual environment, make sure you've activated
 that environment.
 
-Run the following commands to set the `CUEBOT_HOSTS` env variable and verify
-the installation:
+Run the following commands to set the `CUEBOT_HOSTS` env variable and verify the
+installation:
 
 ```shell
 CUEBOT_HOSTS="localhost" python

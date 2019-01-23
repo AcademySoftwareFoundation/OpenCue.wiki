@@ -14,8 +14,7 @@ Before you start to work through this guide, complete the steps in
 You need the same Cuebot hostname that you used to configure PyCue in this guide
 as well. If you don't know the Cuebot hostname, check with your OpenCue admin.
 
-To follow the instructions in this guide, you'll need the following macOS
-software:
+To follow the instructions in this guide, you'll need the following software:
 
 *   [Python](https://www.python.org/)
 *   [pip](https://pypi.org/project/pip/) Python package manager

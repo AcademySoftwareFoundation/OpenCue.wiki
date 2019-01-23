@@ -1,5 +1,10 @@
 This page defines common terminology for OpenCue.
 
+## Allocation
+
+A group for organizing render machines by associating them with a *facility* and
+a tag.
+
 ## Cores
 
 The processing units that make up a render machine.
@@ -34,6 +39,10 @@ A graphical user interface you run to monitor and manage *jobs*, *layers*, and
 
 A *job* which won't run until the frames of another job are completed.
 
+## Facility
+
+The location where render machines exist and where *jobs* should run.
+
 ## Frames
 
 An individual command that's contained in a *layer*.
@@ -45,11 +54,13 @@ finish.
 
 ## Job
 
-Any *script* sent to the queue to be processed on remote *cores*.
+A job is a collection of *layers*, which is sent as a *script* to the queue to
+be processed on remote *cores*.
 
 ## Layers
 
-The sub-jobs in an *outline script* job.
+The sub-jobs in an *outline script* job. Each layer contains a frame range and a
+command to execute.
 
 ## Outline script
 
@@ -81,10 +92,25 @@ according to defined priorities.
 RQD is a client daemon that runs on all hosts that are doing work for an OpenCue
 deployment.
 
+## Service
+
+A collection of resource requirements and tags that can be associated with a
+*layer*.
+
 ## Soft dependency
 
 When all the *frames* of the first *job* need to finish before the second job
 can begin.
+
+## Subscription
+
+A mechanism for associating a show with *allocations* available to that show.
+
+## Tag
+
+A string that can be assigned to a render machine and a *layer*. Frames
+contained in a layer with a tag will only render on a render machine that also
+shares that tag.
 
 --------------------------------------------------------------------------------
 

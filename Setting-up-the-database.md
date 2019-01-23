@@ -3,43 +3,126 @@ This page describes how to install and set up a
 
 ## Before you begin
 
-To follow the instructions in this guide, you'll need the following macOS
-software:
+To follow the instructions in this guide, you'll need the following software:
 
-*   [Homebrew](https://brew.sh/)
 *   [Python](https://www.python.org/)
 *   [pip](https://pypi.org/project/pip/) Python package manager
 
-## Installing on macOS
+If you're on macOS, you'll also need [Homebrew](https://brew.sh/).
+
+## Installing Postgres
 
 Before you set up the database, make sure you complete the steps to install
-PostgreSQL. For macOS, the easiest way to install PostgreSQL, is to use
-[Homebrew](https://brew.sh/).
+PostgreSQL.
 
-To install the database:
+### Installing on Docker
 
-1.  First, run the following command to check your Homebrew installation:
-
-    ```shell
-    brew doctor
-    ```
-
-1.  Update Homebrew to the latest version:
+1.  First, pull the Postgres image from Docker hub:
 
     ```shell
-    brew update
+    docker pull postgres
     ```
 
-1.  Next, install PostgreSQL:
+1.  Then, start your Postgres container:
+
+    ```shell
+    export PG_CONTAINER=postgres
+    docker run -td --name $PG_CONTAINER postgres
+    ```
+
+1.  Create a superuser named after your current OS user, which is used for the
+    rest of the admin commands in this guide.
+
+    ```shell
+    docker exec -it --user=postgres $PG_CONTAINER createuser -s $USER
+    ```
+
+1.  To make things easier, install a Postgres client:
+
+    IMPORTANT: Run the following commands *on the host machine*.
+
+    On yum-based Linux you can run
+
+    ```shell
+    yum install postgresql-contrib
+    ```
+
+    On macOS, the easiest way is with Homebrew:
 
     ```shell
     brew install postgresql
     ```
 
-1.  Finally, start the PostgreSQL software:
+1.  Finally, export the `DB_HOST` environment variable, which is used in the
+    rest of this guide by fetching the IP address of your Postgres container:
+
+    IMPORTANT: Run the following commands *on the host machine*.
+
+    ```shell
+    export DB_HOST=$(docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' $PG_CONTAINER)
+    ```
+
+### Installing on Linux
+
+The following steps assume a `yum`-based Linux distribution, such as
+[CentOS](https://www.centos.org/).
+
+See [the Postgres docs](https://www.postgresql.org/download/) for instructions
+for other distributions.
+
+1.  First, run `yum` to install the required Postgres packages:
+
+    ```shell
+    yum install postgresql-server postgresql-contrib
+    ```
+
+1.  Next, initialize your Postgres installation and configure it to run as a
+    service:
+
+    ```shell
+    postgresql-setup initdb
+    systemctl enable postgresql.service
+    systemctl start postgresql.service
+    ```
+
+1.  Create a superuser named after your current OS user, which is used for the
+    rest of the admin commands in this guide:
+
+    ```shell
+    su -c "createuser -s $USER" postgres
+    ```
+
+1.  Finally, export the `DB_HOST` environment variable, which is used in the
+    rest of this guide:
+
+    ```shell
+    export DB_HOST=localhost
+    ```
+
+### Installing on macOS
+
+For macOS, we recommend installing PostgreSQL using
+[Homebrew](https://brew.sh/).
+
+To install the database:
+
+1.  Install PostgreSQL:
+
+    ```shell
+    brew install postgresql
+    ```
+
+1.  Then, start the PostgreSQL software:
 
     ```shell
     brew services start postgres
+    ```
+
+1.  Finally, export the `DB_HOST` environment variable, which is used in the
+    rest of this guide:
+
+    ```shell
+    export DB_HOST=localhost
     ```
 
 ## Creating the database
@@ -49,25 +132,36 @@ After you've installed PostgreSQL, you must create a database.
 This assumes your current OS user ($USER) is a db superuser of the same name,
 and that you are able to log in without a password.
 
+If you are running Postgres in a Docker container, run this section's commands
+from within that container.
+
 To create a database:
 
 1.  Define and export the following shell variables for a database named
     `cuebot_local`:
 
     ```shell
-    export DB_HOST=localhost
     export DB_NAME=cuebot_local
     export DB_USER=cuebot
     export DB_PASS=changeme
     ```
 
-1.  Create the database and user that Cuebot will use to connect to it:
+1.  Create the database and the user that Cuebot uses to connect to it:
 
     ```shell
     createdb $DB_NAME
     createuser $DB_USER --pwprompt
     # Enter the password stored in DB_PASS when prompted
     psql -c "ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL PRIVILEGES ON TABLES TO $DB_USER" $DB_NAME
+    ```
+
+    IMPORTANT: This command will grant privileges for any tables created **in
+    the future**. If you need to revisit this step after your database has
+    already been populated, you can run the following similar command to grant
+    privileges on all **existing** tables:
+
+    ```shell
+    psql -c "GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA public TO $DB_USER" $DB_NAME
     ```
 
 ## Populate the database
@@ -84,7 +178,7 @@ To populate the database:
     command:
 
     ```shell
-    psql -f <path to schema SQL file> $DB_NAME
+    psql -h $DB_HOST -f <path to schema SQL file> $DB_NAME
     ```
 
     To see a list of flags for the `psql` tool, run the `psql --help` command.
@@ -97,7 +191,7 @@ To populate the database:
     command:
 
     ```shell
-    psql -f <path to demo_data SQL file> $DB_NAME
+    psql -h $DB_HOST -f <path to demo_data SQL file> $DB_NAME
     ```
 
 ### Option 2: Apply migrations from source
@@ -112,10 +206,9 @@ schema will be published as new migrations, which allows your database
 administrator to safely apply the schema changes without needing to do a full
 rebuild of the database.
 
-You will need to
-[check out the source code](Checking-out-the-source-code).
-The rest of this section assumes your current directory is the root of the
-checked out source.
+You need to [check out the source code](Checking-out-the-source-code). The rest
+of this section assumes your current directory is the root of the checked out
+source.
 
 Migrations are published as raw SQL, so it should be possible to use your
 database management tool of choice for applying the migrations. This example
@@ -129,7 +222,10 @@ To apply the migrations:
     brew install flyway
     ```
 
-1.  Use the `flyway` command to execute the migrations:
+    For installation instructions for other platforms, see the
+    [the Flyway documentation](https://flywaydb.org/documentation/commandline/#download-and-installation).
+
+1.  Run the `flyway` command to execute the migrations:
 
     ```shell
     flyway -url=jdbc:postgresql://$DB_HOST/$DB_NAME -user=$USER -n -locations=filesystem:cuebot/src/main/resources/conf/ddl/postgres/migrations migrate
@@ -141,7 +237,7 @@ To apply the migrations:
     software. To execute the SQL statements, run the `psql` command:
 
     ```shell
-    psql -f cuebot/src/main/resources/conf/ddl/postgres/demo_data.sql $DB_NAME
+    psql -h $DB_HOST -f cuebot/src/main/resources/conf/ddl/postgres/demo_data.sql $DB_NAME
     ```
 
     To see a list of flags for the `psql` tool, run the `psql --help` command.

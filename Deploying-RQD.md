@@ -16,16 +16,18 @@ RQD.
 Before you start to work through this guide, complete the steps in
 [Deploying Cuebot](Deploying-Cuebot).
 
-If you're deploying Cuebot on macOS:
+Make sure you also complete the following steps:
 
-1.  Run the following command to configure the hostname for Cuebot:
+1.  You must provide RQD with the hostname or IP of the Cuebot:
 
     ```shell
-    # Docker for macOS only, assumes Cuebot is listening on localhost
-    export CUEBOT_HOSTNAME="host.docker.internal"
+    # If you also installed Cuebot in a container, fetch the container IP.
+    export CUEBOT_HOSTNAME=$(docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' <name of Cuebot container>)
+    # If your Cuebot is running on a different machine, use that machine's hostname or IP.
+    export CUEBOT_HOSTNAME=<hostname or IP of the Cuebot machine>
     ```
 
-1.  You might also need to
+1.  On macOS you might also need to
     [increase Docker's RAM limit](https://docs.docker.com/docker-for-mac/#advanced).
 
 ### Option 1: Downloading and running RQD from DockerHub
@@ -58,7 +60,7 @@ strictly necessary but is recommended to avoid conflicts with other installed
 Python libraries.
 
 ```shell
-export RQD_TARBALL="./rqd-1.14.0-all.tar.gz"
+export RQD_TARBALL="<path to RQD tar.gz>"
 export RQD_DIR=$(basename "${RQD_TARBALL}" .tar.gz)
 tar xvzf "$RQD_TARBALL"
 virtualenv venv
@@ -109,6 +111,7 @@ rqd
 
 ## What's next?
 
+*   [Installing PyCue and PyOutline](Installing-PyCue-and-PyOutline)
 *   [Installing CueAdmin](Installing-CueAdmin)
 
 --------------------------------------------------------------------------------

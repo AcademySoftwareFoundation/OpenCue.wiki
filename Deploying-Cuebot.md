@@ -19,12 +19,32 @@ steps in [Setting up the database](Setting-up-the-database).
     [Setting up the database](Setting-up-the-database).
 
     ```shell
-    # This is a magic value == "localhost" on docker for mac
-    export DB_HOST_IN_DOCKER=host.docker.internal
     export DB_NAME=cuebot_local
     export DB_USER=cuebot
     export DB_PASS=changeme
     ```
+
+1.  If you plan to run Cuebot in a Docker container (Options #1 and #2 below)
+    you must also install [Docker](https://www.docker.com/). For installation
+    instructions for your platform, see
+    [the Docker docs](https://docs.docker.com/install/).
+
+1.  If you plan to run Cuebot in a Docker container, you must also define the
+    environment varibale `DB_HOST_IN_DOCKER`.
+
+    ```shell
+    # If you also installed Postgres in a container, fetch the container IP.
+    export DB_HOST_IN_DOCKER=$(docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' <name of Postgres container>)
+    # If you are running Docker for Mac and your database is running on the Mac host, use `host.docker.internal`.
+    export DB_HOST_IN_DOCKER=host.docker.internal
+    # If your database is running on a different machine, use that host's IP.
+    export DB_HOST_IN_DOCKER=<IP of the database host machine>
+    ```
+
+    NOTE: If you are running Docker on Linux and your database is running
+    directly on the host machine, you will likely need to start your Cuebot
+    container with `--net=host` in order to connect to the database. This
+    configuration is outside of the scope of this guide.
 
 ## Installing and running Cuebot
 
@@ -68,23 +88,63 @@ To build and run the Cuebot Docker image:
 Visit https://github.com/imageworks/OpenCue/releases and download the cuebot JAR
 from the latest release's Assets.
 
-```shell
-export JAR_PATH=cuebot-0.1.14-all.jar
-brew tap caskroom/versions
-brew cask install java8
-java -jar $JAR_PATH --datasource.cueDataSource.url=jdbc:postgresql://$DB_HOST/$DB_NAME --datasource.cueDataSource.username=$DB_USER --datasource.cueDataSource.password=$DB_PASS
-```
+1.  You must have a Java Runtime Environment (JRE) installed with which to run
+    the JAR file. Java 8+ is supported for OpenCue.
+
+    On CentOS this can be installed using `yum`:
+
+    ```shell
+    sudo yum install java-1.8.0-openjdk
+    ```
+
+    On macOS you can use Homebrew:
+
+    ```shell
+    brew tap caskroom/versions
+    brew cask install java8
+    ```
+
+1.  Next, use your JRE to run the Cuebot JAR file:
+
+    ```shell
+    export JAR_PATH=<path to Cuebot JAR>
+    java -jar $JAR_PATH --datasource.cueDataSource.url=jdbc:postgresql://$DB_HOST/$DB_NAME --datasource.cueDataSource.username=$DB_USER --datasource.cueDataSource.password=$DB_PASS
+    ```
 
 ### Option 4: Build from source
 
 Make sure you've [checked out the source code](Checking-out-the-source-code) and
 your current directory is the root of the checked out source.
 
-```shell
-cd cuebot
-./gradlew shadowJar
-java -jar build/libs/cuebot-all.jar --datasource.cueDataSource.url=jdbc:postgresql://$DB_HOST/$DB_NAME --datasource.cueDataSource.username=$DB_USER --datasource.cueDataSource.password=$DB_PASS
-```
+1.  You must have a Java Runtime Environment (JRE) installed with which to run
+    the JAR file. Java 8+ is supported for OpenCue.
+
+    On CentOS this can be installed using `yum`:
+
+    ```shell
+    sudo yum install java-1.8.0-openjdk
+    ```
+
+    On macOS you can use Homebrew:
+
+    ```shell
+    brew tap caskroom/versions
+    brew cask install java8
+    ```
+
+1.  Next, use Gradle to build the Cuebot JAR file from source. The OpenCue
+    source code comes packaged with a Gradle executable for this purpose:
+
+    ```shell
+    cd cuebot
+    ./gradlew shadowJar
+    ```
+
+1.  Finally, use your JRE to run the Cuebot JAR:
+
+    ```shell
+    java -jar build/libs/cuebot-all.jar --datasource.cueDataSource.url=jdbc:postgresql://$DB_HOST/$DB_NAME --datasource.cueDataSource.username=$DB_USER --datasource.cueDataSource.password=$DB_PASS
+    ```
 
 ## What's next?
 

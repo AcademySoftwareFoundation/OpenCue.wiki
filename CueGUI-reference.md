@@ -82,6 +82,35 @@ You can perform the following tasks from the search box:
 *   To display a list of all of a user's jobs, type in a username.
 *   To autoload your own jobs, check the **Autoload Mine** box.
 
+## Managing hosts
+
+To view and manage available render machines, click ***Views/Plugins** >
+**Cuecommander** and select the **Monitor Host** plugin. This view displays a
+list of render *Hosts* and a list of active *Procs*.
+
+To manage a render host, right-click on the host name and select one of the
+available actions. Some of the common actions include:
+
+*   Restarting the host
+*   Changing the tags on the host
+*   Changing the allocation associated with the host
+*   Locking/Unlocking the host
+
+## Managing services
+
+To edit and add services to OpenCue:
+
+1.  Click **Views/Plugins** > **Services** and select the **Services** plugin.
+
+    From this view, you can add or select a service to edit.
+    
+1.  Select a service from the list on the left. 
+
+    You can modify the CPU, memory, and GPU requirements. You can also define
+    the *tags* associated with this service.
+
+1.  Click **Save** to push your changes to Cuebot.
+
 --------------------------------------------------------------------------------
 
 Copyright &copy; 2019 The OpenCue Project Authors | Documentation Distributed
