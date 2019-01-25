@@ -15,10 +15,10 @@ OpenCue provides features to manage rendering jobs at scale:
 *   Highly-scalable architecture supporting numerous concurrent machines.
 *   Tagging systems allow you to allocate specific jobs to specific machine
     types.
-*   Jobs are process on a central render farm and don't rely on the artist's
+*   Jobs are processed on a central render farm and don't rely on the artist's
     workstation.
-*   Native multi-threading that supports Katana, Prman, and Arnold.
-*   Support for multi facility, on-premisses, cloud, and hybrid deployments.
+*   Native multi-threading that supports Katana, RenderMan, and Arnold.
+*   Support for multi facility, on-premise, cloud, and hybrid deployments.
 *   You can split a host into a large number of procs, each with their own
     reserved core and memory requirements.
 *   Integrated automated booking.

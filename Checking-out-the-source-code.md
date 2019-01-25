@@ -14,6 +14,14 @@ GitHub.
 To check out the repository locally, run the following `git` command:
 
 ```shell
+git clone https://github.com/imageworks/OpenCue.git
+```
+
+If you use GitHub already and you've
+[configured your SSH keys](https://help.github.com/articles/adding-a-new-ssh-key-to-your-github-account/),
+you might prefer to check out via SSH instead:
+
+```shell
 git clone git@github.com:imageworks/OpenCue.git
 ```
 
