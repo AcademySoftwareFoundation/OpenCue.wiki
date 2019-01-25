@@ -132,9 +132,6 @@ After you've installed PostgreSQL, you must create a database.
 This assumes your current OS user ($USER) is a db superuser of the same name,
 and that you are able to log in without a password.
 
-If you are running Postgres in a Docker container, run this section's commands
-from within that container.
-
 To create a database:
 
 1.  Define and export the following shell variables for a database named
@@ -143,7 +140,7 @@ To create a database:
     ```shell
     export DB_NAME=cuebot_local
     export DB_USER=cuebot
-    export DB_PASS=changeme
+    export DB_PASS=<changeme>
     ```
 
 1.  Create the database and the user that Cuebot uses to connect to it:
@@ -155,10 +152,20 @@ To create a database:
     psql -c "ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL PRIVILEGES ON TABLES TO $DB_USER" $DB_NAME
     ```
 
-    IMPORTANT: This command will grant privileges for any tables created **in
-    the future**. If you need to revisit this step after your database has
-    already been populated, you can run the following similar command to grant
-    privileges on all **existing** tables:
+    **If you are running Postgres in a Docker container**, you will instead need
+    to run the same commands from within that container:
+
+    ```shell
+    docker exec -it --user=postgres $PG_CONTAINER createdb $DB_NAME
+    docker exec -it --user=postgres $PG_CONTAINER createuser $DB_USER --pwprompt
+    # Enter the password stored in DB_PASS when prompted
+    docker exec -it --user=postgres $PG_CONTAINER psql -c "ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL PRIVILEGES ON TABLES TO $DB_USER" $DB_NAME
+    ```
+
+    IMPORTANT: `ALTER DEFAULT PRIVILEGES` will grant privileges for any tables
+    created **in the future**. If you need to revisit this step after your
+    database has already been populated, you can run the following similar
+    command to grant privileges on all **existing** tables:
 
     ```shell
     psql -c "GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA public TO $DB_USER" $DB_NAME
