@@ -51,20 +51,32 @@ To install CueGUI:
 
 ### Option 1: Install a published release
 
-Visit the
-[OpenCue releases page](https://github.com/imageworks/OpenCue/releases) and
-download the cuegui tarball from the latest release's Assets.
+To install a published release:
 
-```shell
-export CUEGUI_TAR="<path to cuegui tar.gz>"
-export CUEGUI_DIR=$(basename "$CUEGUI_TAR" .tar.gz)
-tar xvzf "$CUEGUI_TAR"
-cd "$CUEGUI_DIR"
-pip install -r requirements.txt
-python setup.py install
-cd ..
-rm -rf "$CUEGUI_DIR"
-```
+1.  Visit the
+    [OpenCue releases page](https://github.com/imageworks/OpenCue/releases).
+
+1.  Download the cuegui tarball from the latest release's Assets.
+
+1.  Run the following commands in a terminal to install a `cuegui` executable in
+    the `PATH` of your environment:
+
+    ```shell
+    export CUEGUI_TAR="<path to cuegui tar.gz>"
+    export CUEGUI_DIR=$(basename "$CUEGUI_TAR" .tar.gz)
+    tar xvzf "$CUEGUI_TAR"
+    cd "$CUEGUI_DIR"
+    pip install -r requirements.txt
+    python setup.py install
+    cd ..
+    rm -rf "$CUEGUI_DIR"
+    ```
+
+1.  Run CueGUI:
+
+    ```shell
+    cuegui
+    ```
 
 ### Option 2: Install from source
 
@@ -90,6 +102,21 @@ OR you can run the software directly, without installing:
 ```shell
 CUEBOT_HOSTS=localhost python ./cuegui
 ```
+
+The CueGUI executable launches.
+
+## Configuring and verifying the install
+
+If this is your first time starting CueGUI you can expect to see a blank screen.
+To add panels to your layout and view information about your OpenCue deployment,
+access the **Views/Plugins** menu.
+
+For example, to display a list of shows in your database and some information
+about them, click **Views/Plugins** > **Cuecommander** > **Shows**.
+
+The CueGUI Shows window appears:
+
+![CueGUI Shows view](https://storage.googleapis.com/opencue-docs/cuegui_shows.png)
 
 ## What's next?
 

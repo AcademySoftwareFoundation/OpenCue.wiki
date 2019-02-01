@@ -18,14 +18,20 @@ Before you start to work through this guide, complete the steps in
 
 Make sure you also complete the following steps:
 
-1.  You must provide RQD with the hostname or IP of the Cuebot:
+1.  You must provide RQD with the hostname or IP of the Cuebot.
 
-    ```shell
-    # If you also installed Cuebot in a container, fetch the container IP.
-    export CUEBOT_HOSTNAME=$(docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' <name of Cuebot container>)
-    # If your Cuebot is running on a different machine, use that machine's hostname or IP.
-    export CUEBOT_HOSTNAME=<hostname or IP of the Cuebot machine>
-    ```
+    -   **If you also installed Cuebot in a container**, fetch the container IP:
+
+        ```shell
+        export CUEBOT_HOSTNAME=$(docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' <name of Cuebot container>)
+        ```
+
+    -   **If your Cuebot is running on a different machine**, use that machine's
+        hostname or IP:
+
+        ```shell
+        export CUEBOT_HOSTNAME=<hostname or IP of the Cuebot machine>
+        ```
 
 1.  On macOS you might also need to
     [increase Docker's RAM limit](https://docs.docker.com/docker-for-mac/#advanced).
@@ -107,6 +113,16 @@ guide.
 
 ```shell
 rqd
+```
+
+## Verifying your install
+
+The following log entries illustrate the expected RQD output, indicating it has
+started up:
+
+```
+2019-01-31 00:41:51,905 WARNING   rqd3-__main__   RQD Starting Up
+2019-01-31 00:41:52,941 WARNING   rqd3-rqcore     RQD Started
 ```
 
 ## What's next?

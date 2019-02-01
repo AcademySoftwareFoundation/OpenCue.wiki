@@ -21,7 +21,7 @@ steps in [Setting up the database](Setting-up-the-database).
     ```shell
     export DB_NAME=cuebot_local
     export DB_USER=cuebot
-    export DB_PASS=changeme
+    export DB_PASS=<changeme>
     ```
 
 1.  If you plan to run Cuebot in a Docker container (Options #1 and #2 below)
@@ -30,16 +30,28 @@ steps in [Setting up the database](Setting-up-the-database).
     [the Docker docs](https://docs.docker.com/install/).
 
 1.  If you plan to run Cuebot in a Docker container, you must also define the
-    environment varibale `DB_HOST_IN_DOCKER`.
+    environment variable `DB_HOST_IN_DOCKER`.
 
-    ```shell
-    # If you also installed Postgres in a container, fetch the container IP.
-    export DB_HOST_IN_DOCKER=$(docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' <name of Postgres container>)
-    # If you are running Docker for Mac and your database is running on the Mac host, use `host.docker.internal`.
-    export DB_HOST_IN_DOCKER=host.docker.internal
-    # If your database is running on a different machine, use that host's IP.
-    export DB_HOST_IN_DOCKER=<IP of the database host machine>
-    ```
+    -   **If you also installed PostgreSQL in a container**, fetch the IP
+        address for the PostgreSQL container:
+
+        ```shell
+        export DB_HOST_IN_DOCKER=$(docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' <name of Postgres container>)
+        ```
+
+    -   **If you are running Docker for macOS and your database is running on
+        the macOS host**, specify `host.docker.internal`:
+
+        ```shell
+        export DB_HOST_IN_DOCKER=host.docker.internal
+        ```
+
+    -   **If your database is running on a different machine**, specify the
+        IP address of the host for your database:
+
+        ```shell
+        export DB_HOST_IN_DOCKER=<IP address of the database host machine>
+        ```
 
     NOTE: If you are running Docker on Linux and your database is running
     directly on the host machine, you will likely need to start your Cuebot
@@ -145,6 +157,33 @@ your current directory is the root of the checked out source.
     ```shell
     java -jar build/libs/cuebot-all.jar --datasource.cueDataSource.url=jdbc:postgresql://$DB_HOST/$DB_NAME --datasource.cueDataSource.username=$DB_USER --datasource.cueDataSource.password=$DB_PASS
     ```
+
+## Verifying your install
+
+Cuebot produces a startup screen at launch:
+
+```
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::
+
+```
+To view the startup screen:
+
+1.  If you're running Cuebot in a Docker container, run the following commnand:
+
+    ```shell
+    docker logs cuebot
+    ```
+
+1.  If you're running the Cuebot JAR directly in the native operating system of
+    your machine, you can view the startup screen in the output of the terminal
+    you used to start the JAR.
 
 ## What's next?
 
