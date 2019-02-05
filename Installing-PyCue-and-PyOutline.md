@@ -89,14 +89,24 @@ python setup.py install
 If you installed PyCue into a virtual environment, make sure you've activated
 that environment.
 
-Run the following commands to set the `CUEBOT_HOSTS` env variable and verify the
-installation:
+Run the following commands to set the `CUEBOT_HOSTS` environment variable and
+verify the installation:
 
 ```shell
 CUEBOT_HOSTS="localhost" python
 import opencue
 import outline
-opencue.api.getShows()
+[show.name() for show in opencue.api.getShows()]
+```
+
+The expected output of `show.name()` is a list of the shows present in your
+OpenCue database:
+
+NOTE: The exact contents of the list might be different, depending on the
+contents of your database.
+
+```
+[u'testing']
 ```
 
 ## What's next?

@@ -17,7 +17,7 @@ OpenCue provides features to manage rendering jobs at scale:
     types.
 *   Jobs are processed on a central render farm and don't rely on the artist's
     workstation.
-*   Native multi-threading that supports Katana, RenderMan, and Arnold.
+*   Native multithreading that supports Katana, RenderMan, and Arnold.
 *   Support for multi facility, on-premise, cloud, and hybrid deployments.
 *   You can split a host into a large number of procs, each with their own
     reserved core and memory requirements.
@@ -47,7 +47,7 @@ components:
 Figure 1 illustrates how the various components interact in a large-scale
 deployment of OpenCue.
 
-![Overview of OpenCue architecture and components](https://storage.googleapis.com/opencue-docs/opencue_architecture.svg)
+![Overview of OpenCue architecture and components](images/opencue_architecture.svg)
 
 ## Join the OpenCue community
 

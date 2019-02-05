@@ -3,7 +3,7 @@ This page defines common terminology for OpenCue.
 ## Allocation
 
 A group for organizing render machines by associating them with a *facility* and
-a tag.
+a *tag*.
 
 ## Cores
 

@@ -19,6 +19,11 @@ the individual rendering tasks.
 This guide describes how to install CueAdmin, a command-line tool for
 interacting with your OpenCue deployment.
 
+## [Deployment troubleshooting](Deployment-troubleshooting)
+
+Describes common issues you might encounter while deploying OpenCue and how to
+debug them.
+
 --------------------------------------------------------------------------------
 
 Copyright &copy; 2019 The OpenCue Project Authors | Documentation Distributed

@@ -8,7 +8,7 @@ over any of the column headers displays an explanation for the column.
 
 The following screenshot displays the CueGUI *Monitor Jobs* view:
 
-![OpenGUI Monitor Jobs view](https://storage.googleapis.com/opencue-docs/opengui_monitor_jobs.png)
+![OpenGUI Monitor Jobs view](images/cuegui_monitor_jobs.png)
 
 ## Booking to your local workstation
 
@@ -19,7 +19,7 @@ and select **Use local cores...**.
 
 The following screenshot displays the CueGUI *Assign Local Cores* dialog:
 
-![OpenGUI Assign Local Cores dialog](https://storage.googleapis.com/opencue-docs/opengui_use_local.png)
+![OpenGUI Assign Local Cores dialog](images/cuegui_use_local.png)
 
 ## Viewing logs
 
@@ -68,13 +68,13 @@ To open the dialog right-click on a job in the *Monitor Jobs* view and select
 
 The following screenshot displays the CueGUI *Comments* dialog:
 
-![OpenGUI Comments dialog](https://storage.googleapis.com/opencue-docs/opengui_comments.png)
+![OpenGUI Comments dialog](images/cuegui_comments.png)
 
 ## Searching for jobs
 
 In the top-left there is a search box to load jobs:
 
-![OpenGUI search box](https://storage.googleapis.com/opencue-docs/opengui_search.png)
+![OpenGUI search box](images/cuegui_search.png)
 
 You can perform the following tasks from the search box:
 
@@ -103,8 +103,8 @@ To edit and add services to OpenCue:
 1.  Click **Views/Plugins** > **Services** and select the **Services** plugin.
 
     From this view, you can add or select a service to edit.
-    
-1.  Select a service from the list on the left. 
+
+1.  Select a service from the list on the left.
 
     You can modify the CPU, memory, and GPU requirements. You can also define
     the *tags* associated with this service.
