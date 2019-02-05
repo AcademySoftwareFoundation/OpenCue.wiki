@@ -116,11 +116,7 @@ about them, click **Views/Plugins** > **Cuecommander** > **Shows**.
 
 The CueGUI Shows window appears:
 
-<<<<<<< HEAD
 ![CueGUI Shows view](images/cuegui_shows.png)
-=======
-![CueGUI Shows view](https://storage.googleapis.com/opencue-docs/cuegui_shows.png)
->>>>>>> d7576aa3359c07aa55084237351aa528f853a028
 
 ## What's next?
 
