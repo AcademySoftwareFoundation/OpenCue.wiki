@@ -175,7 +175,11 @@ Cuebot produces a startup screen at launch:
 ```
 To view the startup screen:
 
+<<<<<<< HEAD
 1.  If you're running Cuebot in a Docker container, run the following command:
+=======
+1.  If you're running Cuebot in a Docker container, run the following commnand:
+>>>>>>> d7576aa3359c07aa55084237351aa528f853a028
 
     ```shell
     docker logs cuebot
