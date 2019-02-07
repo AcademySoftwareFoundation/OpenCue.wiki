@@ -8,7 +8,7 @@ over any of the column headers displays an explanation for the column.
 
 The following screenshot displays the CueGUI *Monitor Jobs* view:
 
-![OpenGUI Monitor Jobs view](images/cuegui_monitor_jobs.png)
+![CueGUI Monitor Jobs view](images/cuegui_monitor_jobs.png)
 
 ## Booking to your local workstation
 
@@ -19,7 +19,7 @@ and select **Use local cores...**.
 
 The following screenshot displays the CueGUI *Assign Local Cores* dialog:
 
-![OpenGUI Assign Local Cores dialog](images/cuegui_use_local.png)
+![CueGUI Assign Local Cores dialog](images/cuegui_use_local.png)
 
 ## Viewing logs
 
@@ -28,14 +28,19 @@ To view the log for a frame, double-click on the frame.
 To open the log in an external text editor, right-click on the frame and select
 **View Log**.
 
+To configure the external text editor, update the value of your `EDITOR`
+environment variable. `cuegui/Constants.py` also defines a default editor if the
+value of the `EDITOR` variable isn't set.
+
 ## Managing frames
 
 To manage frames, select one of the following:
 
-Retry - Retrying a frame stops rendering and retries the frame on another proc.
-Eat - Eating a frame stops rendering and doesn't try to continue processing the
-frame.
-Kill - Killing a frame stops rendering and books to another proc.
+*   **Retry** - Retrying a frame stops rendering and retries the frame on
+    another proc.
+*   **Eat** - Eating a frame stops rendering and doesn't try to continue
+    processing the frame.
+*   **Kill** - Killing a frame stops rendering and books to another proc.
 
 ## Rendering and staggering frames
 
@@ -68,13 +73,13 @@ To open the dialog right-click on a job in the *Monitor Jobs* view and select
 
 The following screenshot displays the CueGUI *Comments* dialog:
 
-![OpenGUI Comments dialog](images/cuegui_comments.png)
+![CueGUI Comments dialog](images/cuegui_comments.png)
 
 ## Searching for jobs
 
 In the top-left there is a search box to load jobs:
 
-![OpenGUI search box](images/cuegui_search.png)
+![CueGUI search box](images/cuegui_search.png)
 
 You can perform the following tasks from the search box:
 

@@ -9,6 +9,7 @@
 -   [Installing PyCue and PyOutline](Installing-PyCue-and-PyOutline)
 -   [Installing CueGUI](Installing-CueGUI)
 -   [Installing CueSubmit](Installing-CueSubmit)
+-   [Render troubleshooting](Render-troubleshooting)
 
 </details>
 

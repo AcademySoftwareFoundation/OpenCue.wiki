@@ -18,6 +18,10 @@ This guide shows you how to install the OpenCue UI CueGUI.
 
 This guide shows you how to install the OpenCue plug-in, CueSubmit.
 
+## [Render troubleshooting](Render-troubleshooting)
+
+This guide outlines techniques for troubleshooting problems with your render.
+
 --------------------------------------------------------------------------------
 
 Copyright &copy; 2019 The OpenCue Project Authors | Documentation Distributed
