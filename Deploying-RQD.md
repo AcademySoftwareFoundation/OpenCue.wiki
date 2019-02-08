@@ -33,6 +33,24 @@ Make sure you also complete the following steps:
         export CUEBOT_HOSTNAME=<hostname or IP of the Cuebot machine>
         ```
 
+1.  RQD needs access to the filesystem where render assets are stored and log
+    files are written. In a large-scale deployment a shared filesystem such as
+    NFS is often used for this purpose.
+
+    **If you're running RQD in a Docker container** (Options 1 and 2 below),
+    define `CUE_FS_ROOT` and ensure the directory exists:
+
+    ```shell
+    CUE_FS_ROOT=/shots
+    mkdir -p "$CUE_FS_ROOT"
+    ```
+
+    **If you're running RQD directly on the host** (Options 3 and 4 below), no
+    further action is required. This guide assumes that the filesystem is
+    already available on that host. For example, if you plan to run
+    [CueGUI](Installing-CueGUI) and [CueSubmit](Installing-CueSubmit) on the
+    same host, all components can use the local filesystem for this purpose.
+
 1.  On macOS you might also need to
     [increase Docker's RAM limit](https://docs.docker.com/docker-for-mac/#advanced).
 
@@ -42,7 +60,7 @@ To download and run the pre-built Docker image from DockerHub:
 
 ```shell
 docker pull opencue/rqd
-docker run -td --name rqd01 --env CUEBOT_HOSTNAME=${CUEBOT_HOSTNAME} opencue/rqd
+docker run -td --name rqd01 --env CUEBOT_HOSTNAME=${CUEBOT_HOSTNAME} --volume "${CUE_FS_ROOT}:${CUE_FS_ROOT}" opencue/rqd
 ```
 
 ### Option 2: Building and running RQD from source
@@ -51,7 +69,7 @@ To build and run the RQD Docker image from source:
 
 ```shell
 docker build -t opencue/rqd -f rqd/Dockerfile .
-docker run -td --name rqd01 --env CUEBOT_HOSTNAME=${CUEBOT_HOSTNAME} opencue/rqd
+docker run -td --name rqd01 --env CUEBOT_HOSTNAME=${CUEBOT_HOSTNAME} --volume "${CUE_FS_ROOT}:${CUE_FS_ROOT}" opencue/rqd
 ```
 
 ### Option 3: Installing from the published release

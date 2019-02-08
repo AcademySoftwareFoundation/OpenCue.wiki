@@ -10,17 +10,24 @@ Admins use CueGUI to:
 
 ## Before you begin
 
-Before you start to work through this guide, complete the steps in
-[Installing PyCue and PyOutline](Installing-PyCue-and-PyOutline).
+1.  Before you start to work through this guide, complete the steps in
+    [Installing PyCue and PyOutline](Installing-PyCue-and-PyOutline).
 
-You need the same Cuebot hostname that you used to configure PyCue in this guide
-as well. If you don't know the Cuebot hostname, check with your OpenCue admin.
+1.  You need the same Cuebot hostname that you used to configure PyCue in this
+    guide as well. If you don't know the Cuebot hostname, check with your
+    OpenCue admin. After you know this, set the `CUEBOT_HOSTNAME_OR_IP`
+    environment variable:
 
-To follow the instructions in this guide, you'll need the following software:
+    ```shell
+    export CUEBOT_HOSTNAME_OR_IP=localhost
+    ```
 
-*   [Python](https://www.python.org/)
-*   [pip](https://pypi.org/project/pip/) Python package manager
-*   [virtualenv](https://pypi.org/project/virtualenv/) tool
+1.  To follow the instructions in this guide, you'll need the following
+    software:
+
+    *   [Python](https://www.python.org/)
+    *   [pip](https://pypi.org/project/pip/) Python package manager
+    *   [virtualenv](https://pypi.org/project/virtualenv/) tool
 
 ## Installing CueGUI
 
@@ -75,7 +82,7 @@ To install a published release:
 1.  Run CueGUI:
 
     ```shell
-    cuegui
+    CUEBOT_HOSTS=$CUEBOT_HOSTNAME_OR_IP cuegui
     ```
 
 ### Option 2: Install from source
@@ -94,13 +101,13 @@ gets created:
 ```shell
 python setup.py install
 cd ..
-CUEBOT_HOSTS=localhost cuegui
+CUEBOT_HOSTS=$CUEBOT_HOSTNAME_OR_IP cuegui
 ```
 
 OR you can run the software directly, without installing:
 
 ```shell
-CUEBOT_HOSTS=localhost python ./cuegui
+CUEBOT_HOSTS=$CUEBOT_HOSTNAME_OR_IP python ./cuegui
 ```
 
 The CueGUI executable launches.

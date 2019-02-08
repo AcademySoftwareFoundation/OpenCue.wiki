@@ -8,17 +8,24 @@ Maya or Foundry's Nuke.
 
 ## Before you begin
 
-Before you start to work through this guide, complete the steps in
-[Installing PyCue and PyOutline](Installing-PyCue-and-PyOutline).
+1.  Before you start to work through this guide, complete the steps in
+    [Installing PyCue and PyOutline](Installing-PyCue-and-PyOutline).
 
-You need the same Cuebot hostname that you used to configure PyCue in this guide
-as well. If you don't know the Cuebot hostname, check with your OpenCue admin.
+1.  You need the same Cuebot hostname that you used to configure PyCue in this
+    guide as well. If you don't know the Cuebot hostname, check with your
+    OpenCue admin. After you know this, set the `CUEBOT_HOSTNAME_OR_IP`
+    environment variable:
 
-To follow the instructions in this guide, you'll need the following software:
+    ```shell
+    export CUEBOT_HOSTNAME_OR_IP=localhost
+    ```
 
-*   [Python](https://www.python.org/)
-*   [pip](https://pypi.org/project/pip/) Python package manager
-*   [virtualenv](https://pypi.org/project/virtualenv/) tool
+1.  To follow the instructions in this guide, you'll need the following
+    software:
+
+    *   [Python](https://www.python.org/)
+    *   [pip](https://pypi.org/project/pip/) Python package manager
+    *   [virtualenv](https://pypi.org/project/virtualenv/) tool
 
 ## Installing CueSubmit standalone
 
@@ -48,18 +55,28 @@ inside.
 
 ### Option 1: Installing a published release
 
-Visit the
-[OpenCue releases page](https://github.com/imageworks/OpenCue/releases) and
-download the cuesubmit tarball from the latest release's Assets.
+1.  Visit the
+    [OpenCue releases page](https://github.com/imageworks/OpenCue/releases).
 
-```shell
-export CUESUBMIT_TAR="<path to cuesubmit tar.gz>"
-export CUESUBMIT_DIR=$(basename "$CUESUBMIT_TAR" .tar.gz)
-tar xvzf "$CUESUBMIT_TAR"
-cd "$CUESUBMIT_DIR"
-pip install -r requirements.txt
-python setup.py install
-```
+1.  Download the cuesubmit tarball from the latest release's Assets.
+
+1.  Run the following commands in a terminal to install a `cuesubmit` executable
+    in the `PATH` of your environment:
+
+    ```shell
+    export CUESUBMIT_TAR="<path to cuesubmit tar.gz>"
+    export CUESUBMIT_DIR=$(basename "$CUESUBMIT_TAR" .tar.gz)
+    tar xvzf "$CUESUBMIT_TAR"
+    cd "$CUESUBMIT_DIR"
+    pip install -r requirements.txt
+    python setup.py install
+    ```
+
+1.  Run CueSubmit:
+
+    ```shell
+    CUEBOT_HOSTS=$CUEBOT_HOSTNAME_OR_IP cuesubmit
+    ```
 
 ### Option 2: Installing from source
 
@@ -77,13 +94,13 @@ that gets created:
 ```shell
 python setup.py install
 cd ..
-CUEBOT_HOSTS="localhost" cuesubmit
+CUEBOT_HOSTS=$CUEBOT_HOSTNAME_OR_IP cuesubmit
 ```
 
 OR you can run the software directly, without installing:
 
 ```shell
-CUEBOT_HOSTS="localhost" PYTHONPATH=$PYTHONPATH:. python ./cuesubmit
+CUEBOT_HOSTS=$CUEBOT_HOSTNAME_OR_IP PYTHONPATH=$PYTHONPATH:. python ./cuesubmit
 ```
 
 ## Installing CueSubmit plug-ins
