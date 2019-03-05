@@ -46,8 +46,8 @@ steps in [Setting up the database](Setting-up-the-database).
         export DB_HOST_IN_DOCKER=host.docker.internal
         ```
 
-    -   **If your database is running on a different machine**, specify the
-        IP address of the host for your database:
+    -   **If your database is running on a different machine**, specify the IP
+        address of the host for your database:
 
         ```shell
         export DB_HOST_IN_DOCKER=<IP address of the database host machine>
@@ -134,7 +134,7 @@ your current directory is the root of the checked out source.
     On CentOS this can be installed using `yum`:
 
     ```shell
-    sudo yum install java-1.8.0-openjdk
+    sudo yum install java-1.8.0-openjdk java-1.8.0-openjdk-devel
     ```
 
     On macOS you can use Homebrew:
