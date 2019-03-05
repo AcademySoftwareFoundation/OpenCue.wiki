@@ -14,10 +14,18 @@ opencue.exception.CueException: Encountered a server error. StatusCode.UNKNOWN :
 To troubleshoot this type of error message:
 
 1.  Log into the machine on which Cuebot is running. If Cuebot is running in a
-    Docker container, you must open a shell in that container.
+    Docker container, start by viewing the docker logs. Warning and error
+    messages are visible here.
 
     ```shell
     export CUEBOT_CONTAINER=<the name of your Cuebot container>
+    docker logs $CUEBOT_CONTAINER
+    ```
+
+1.  To view the full Cuebot logs when running inside a Docker container, start
+    by opening a shell to your Cuebot container.
+
+    ```shell
     docker exec -it $CUEBOT_CONTAINER bash
     ```
 

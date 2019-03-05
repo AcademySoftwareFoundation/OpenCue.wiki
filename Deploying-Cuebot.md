@@ -160,7 +160,7 @@ your current directory is the root of the checked out source.
 
 ## Verifying your install
 
-Cuebot produces a startup screen at launch:
+When Cuebot starts up, the Spring Boot startup is shown.
 
 ```
 
@@ -173,7 +173,18 @@ Cuebot produces a startup screen at launch:
  :: Spring Boot ::
 
 ```
-To view the startup screen:
+
+After the startup ascii art, you should see some logging messages. Look for the
+following line to verify that Cuebot has started.
+
+```shell
+INFO main com.imageworks.spcue.CuebotApplication - Started CuebotApplication in #.# seconds (JVM running for #.#)
+```
+
+If you see any PostgreSQL or Oracle error messages, check your database
+configuration settings.
+
+To view the startup logs:
 
 1.  If you're running Cuebot in a Docker container, run the following command:
 
